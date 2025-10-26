@@ -1,0 +1,176 @@
+# .GitIgnore File
+# ============================================================
+# .gitignore — Go + Terraform + Kubernetes + Helm
+# For repos that build Go microservices and deploy infra/apps
+# via Terraform, Kubernetes manifests, and Helm charts.
+# ============================================================
+
+# ------------------------------
+# OS / Editor junk
+# ------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+*.swp
+*.swo
+*.swn
+*.swm
+*.log
+*.tmp
+*.bak
+~$*
+
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains / GoLand
+.idea/
+*.iml
+
+# ------------------------------
+# Go build artifacts
+# ------------------------------
+/bin/
+/build/
+/dist/
+/out/
+/target/
+/coverage/
+/testdata/output/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.prof
+*.coverprofile
+coverage*.out
+profile.out
+
+# Go module / package cache
+/pkg/
+
+# Vendor (ignore if you use modules; include if vendoring)
+# /vendor/
+
+# Generated files (from `go generate`)
+/gen/
+/generated/
+/mock/
+
+# ------------------------------
+# Environment / local config
+# ------------------------------
+.env
+.env.*
+!.env.example
+*.local
+*.override
+*.secret
+*.secrets
+*.tfvars
+*.tfvars.json
+
+# ------------------------------
+# Terraform
+# ------------------------------
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.tfstate.lock.info
+
+# Do not ignore dependency lock file
+!.terraform.lock.hcl
+!*.tfvars.example
+!terraform.tfvars.example
+
+# ------------------------------
+# Kubernetes
+# ------------------------------
+.kube/
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+*.yaml.tmp
+*.yml.tmp
+
+# Ignore generated YAML (e.g., from Kustomize, Jsonnet, Helm template output)
+manifests/generated/
+deploy/generated/
+k8s/generated/
+output/
+
+# ------------------------------
+# Helm
+# ------------------------------
+# Helm package archives
+*.tgz
+
+# Ignore built dependencies; keep Chart.yaml & templates
+charts/
+# Uncomment the line above if you don't commit dependencies
+
+# Helm cache / tmp
+.helm/
+.helmignore
+
+# Values that might contain secrets
+values*.local.yaml
+values*.override.yaml
+secrets.yaml
+secrets/*.yaml
+
+# Keep example values
+!values.example.yaml
+!values*.example.yaml
+
+# ------------------------------
+# Containers / Docker
+# ------------------------------
+.docker/
+docker-compose.override.yml
+.dockerignore.local
+
+# ------------------------------
+# CI / Test / Reports
+# ------------------------------
+/reports/
+/artifacts/
+/test-results/
+/logs/
+/tmp/
+*.sarif
+
+# ------------------------------
+# Node / Frontend (optional, for web UIs)
+# ------------------------------
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ------------------------------
+# Misc
+# ------------------------------
+*.lock.hcl.bak
+*.bak.*
+*.retry
+*.old
+*.orig
+*.rej
+*.sw?
